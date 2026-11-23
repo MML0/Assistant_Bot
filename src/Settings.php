@@ -179,7 +179,7 @@ PROMPT,
 
             'transcription' => [
                 'enabled'                => true,
-                'base_url'               => 'https://api.gapgpt.app/v1',
+                'base_url'               => 'https://api.gapgpt.ir/v1',
                 'api_key'                => '',
                 'model'                  => 'gapgpt/whisper-1',
                 'language'               => 'fa',
@@ -251,7 +251,7 @@ PROMPT,
             $s['providers']['metis'] = ['base_url' => $gpt['base_url'], 'api_key' => $gpt['api_key']];
         }
         if (!empty($config['gap_gpt']['api_key'])) {
-            $s['providers']['gapgpt'] = ['base_url' => $config['gap_gpt']['base_url'] ?? 'https://api.gapgpt.app/v1', 'api_key' => $config['gap_gpt']['api_key']];
+            $s['providers']['gapgpt'] = ['base_url' => $config['gap_gpt']['base_url'] ?? 'https://api.gapgpt.ir/v1', 'api_key' => $config['gap_gpt']['api_key']];
             $s['transcription']['providers'] = self::mediaChain($s, 'voice');
         }
 

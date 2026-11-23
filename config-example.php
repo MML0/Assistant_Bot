@@ -32,7 +32,7 @@ return [
     // GapGPT: the fallback when MetisAI fails (text, voice, images).
     'gap_gpt' => [
         'api_key' => 'YOUR_GAPGPT_KEY',
-        'base_url' => 'https://api.gapgpt.app/v1',
+        'base_url' => 'https://api.gapgpt.ir/v1',
     ],
 
     'payment' => [
@@ -40,7 +40,7 @@ return [
     ],
     'transcription' => [
         'api_key' => 'YOUR_GAPGPT_KEY',          // voice-to-text (was hard-coded in the old snippet)
-        // 'base_url' => 'https://api.gapgpt.app/v1',
+        // 'base_url' => 'https://api.gapgpt.ir/v1',
         // 'model' => 'gapgpt/whisper-1',
         // 'max_minutes_per_day' => 30,           // per premium user
         // 'allow_referral_pro' => false,         // true = referral/free PRO users may also use voice
