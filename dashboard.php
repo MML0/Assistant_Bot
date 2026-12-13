@@ -134,6 +134,9 @@ function runTest(string $name, Bot\Services $services, array $config): array {
             $res = $services->http->request('GET', rtrim($s['openrouter']['base_url'], '/') . '/models?limit=1', ['headers' => ['Authorization' => 'Bearer ' . $s['openrouter']['api_key']], 'http_errors' => false, 'timeout' => 20, 'connect_timeout' => 8]);
             return $done($res->getStatusCode() === 200, 'HTTP ' . $res->getStatusCode() . ' via ' . parse_url($s['openrouter']['base_url'], PHP_URL_HOST));
         case 'voice':
+            if (!in_array($provider, $s['media']['order']['voice'] ?? [], true)) {
+                return $done(true, 'Skipped: this provider is off for voice in Models.', ['skipped' => true]);
+            }
             $chain = Bot\Settings::mediaChain($s, 'voice', $provider);
             if (!$chain) {
                 return $done(false, 'No model set for this provider.');
@@ -757,7 +760,7 @@ async function Prompts(){await loadSet();const F=[['chat','پرامپت سیست
 
 function Tests(){const T=[['db','پایگاه داده','رایگان'],['bale','ربات بله و وب‌هوک','رایگان'],['text:metis','متن: متیس','هزینه ناچیز'],['text:gapgpt','متن: گپ‌جی‌پی‌تی','هزینه ناچیز'],['voice_real','صدا، کل مسیر: گفتار واقعی فارسی از طریق بله','هزینه ناچیز · یک صدا برایتان می‌فرستد'],['voice:metis','صدا: متیس (فایل بی‌صدا)','هزینه ناچیز'],['voice:gapgpt','صدا: گپ‌جی‌پی‌تی (فایل بی‌صدا)','هزینه ناچیز'],['vision:metis','تحلیل تصویر: متیس','هزینه ناچیز'],['vision:gapgpt','تحلیل تصویر: گپ‌جی‌پی‌تی','هزینه ناچیز'],['image:metis','ساخت تصویر: متیس','هزینه یک تصویر'],['image:gapgpt','ساخت تصویر: گپ‌جی‌پی‌تی','هزینه یک تصویر'],['openrouter','OpenRouter / رله','رایگان']];
 main.innerHTML=`<div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">تست‌های زنده</h2><button class="btn" id="all">اجرای تست‌های رایگان و کم‌هزینه</button></div><div id="tests" style="margin-top:8px">${T.map(([n,l,c])=>`<div class="test" data-n="${n}"><b style="min-width:230px">${l}</b><span class="pill">${c}</span><div class="dim r"></div><button class="btn g run">اجرا</button></div>`).join('')}</div></div><div class="card" style="margin-top:14px"><div class="row" style="justify-content:space-between"><h2 style="margin:0">تست‌های کد</h2><button class="btn g" id="suite">اجرا</button></div><p class="dim">بدون تماس با سرویس‌ها و بدون هزینه.</p><pre id="sout"></pre></div>`;
-const run=async(el)=>{const r=el.querySelector('.r');r.className='dim r';r.textContent='در حال اجرا…';try{const d=await api('test',{name:el.dataset.n});r.className='r '+(d.ok?'ok':'bad');r.textContent=(d.ok?'✔ ':'✘ ')+d.detail+' ('+d.ms+' ms)';if(d.image){const i=new Image();i.src=d.image;r.append(i)}}catch(x){r.className='r bad';r.textContent='✘ '+x.message}};
+const run=async(el)=>{const r=el.querySelector('.r');r.className='dim r';r.textContent='در حال اجرا…';try{const d=await api('test',{name:el.dataset.n});r.className='r '+(d.skipped?'dim':d.ok?'ok':'bad');r.textContent=(d.skipped?'⏭ ':d.ok?'✔ ':'✘ ')+d.detail+' ('+d.ms+' ms)';if(d.image){const i=new Image();i.src=d.image;r.append(i)}}catch(x){r.className='r bad';r.textContent='✘ '+x.message}};
 main.querySelectorAll('.run').forEach(b=>b.onclick=()=>run(b.closest('.test')));document.getElementById('all').onclick=async()=>{for(const el of main.querySelectorAll('.test')){if(!el.dataset.n.startsWith('image')&&el.dataset.n!=='voice_real')await run(el)}};document.getElementById('suite').onclick=async()=>{const o=document.getElementById('sout');o.textContent='در حال اجرا…';const r=await fetch('?api=suite');const t=await r.text();o.textContent=t.split('\n').filter(l=>!l.includes('✔')).join('\n').trim()}}
 
 let start='Overview';try{start=pages[sessionStorage.page]?sessionStorage.page:start}catch(e){}go(start);
